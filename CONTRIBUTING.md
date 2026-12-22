@@ -19,9 +19,9 @@ You need Go 1.25 or later. One rule, `no-generic-methods`, only has anything to
 report on Go 1.27 or later. Its test skips itself on older toolchains. CI
 runs the matrix that exercises it.
 
-`make prose` needs the `technical-writing` helper from the technical-writing
-skill. Set `TECHNICAL_WRITING` if the helper is not at
-`$HOME/.agents/skills/technical-writing/scripts/technical-writing`.
+`make prose` uses the `technical-writing` linter from the `writing` skill.
+It also accepts the earlier `technical-writing` installation.
+Set `TECHNICAL_WRITING` to override the path.
 
 ## Proposing a rule
 
@@ -31,8 +31,10 @@ things.
 
 **A rationale in terms of the reader.** Say what the construct costs someone
 reading the code cold. A second place to look. A scroll upward. An identifier
-whose origin is not local. "It is confusing" is not a rationale. The rationale
-ships in the binary, so `goago -explain <rule>` prints it verbatim. Write it for
+whose origin is not local. "It is confusing" is not a rationale.
+
+The rationale ships in the binary, so `goago -explain <rule>` prints it
+verbatim. Write it for
 somebody who just hit the finding and wants to know whether to care.
 
 **An honest default.** A rule is on by default only when the construct has a
