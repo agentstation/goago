@@ -11,7 +11,8 @@ LDFLAGS  = -ldflags "-s -w -X github.com/agentstation/goago.Version=$(VERSION)"
 GOLANGCI_LINT_VERSION = v2.12.2
 GORELEASER_VERSION    = 2.17.1
 GOVULNCHECK_VERSION   = v1.7.0
-TECHNICAL_WRITING    ?= $(HOME)/.agents/skills/technical-writing/scripts/technical-writing
+TECHNICAL_WRITING    ?= $(or $(wildcard $(HOME)/.agents/skills/writing/scripts/technical-writing),\
+    $(HOME)/.agents/skills/technical-writing/scripts/technical-writing)
 FUZZTIME             ?= 15s
 
 # testdata holds intentionally unparseable Go. Point every tool that walks

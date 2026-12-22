@@ -42,6 +42,7 @@ across it. The Makefile targets already exclude it.
 
 A rule that reverts a language change is dormant on toolchains older than that
 change. Its fixture cannot compile there. Those tests skip themselves.
+
 `no-new-expr` and the two constraint rules need Go 1.26.
 `no-generic-methods` needs Go 1.27. Do not "fix" those skips. Set `minGo` on
 the fixture instead.
